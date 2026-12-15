@@ -38,7 +38,7 @@ def review(
         Decision(actor, "check", resource, after, "removal_verified"),
         False,
         f"Target refusal observed after {elapsed:.1f} ms.",
-        f"Weigering gemeten na {elapsed:.1f} ms.",
+        f"Weigering gemeten na {elapsed:.1f} ms.".replace(".", ",", 1),
     )
     db.execute(
         "UPDATE review SET latency_ms=? WHERE actor=? AND resource=?", (elapsed, actor, resource)

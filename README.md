@@ -30,7 +30,7 @@ Five measured local intervals include committing the decision, reading back, rem
 
 ## Local test results
 
-The local run passed 6 tests and produced these decisions.
+The local run passed 7 tests and produced these decisions.
 
 ```text
 01  ALLOW  A new caseworker joins team A.
