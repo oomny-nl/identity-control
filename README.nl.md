@@ -1,11 +1,12 @@
+![Oomny · Toegangscontrole](assets/cover.nl.svg)
+
 # Werkt een ingetrokken recht nog?
 
-[English](README.md)
-
-[Bekijk de lokale proef · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-control.nl.mp4)
-· [Lees de stappen](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-control.nl.json)
+[English](README.md) · [Alle demo’s](https://github.com/oomny-nl/identity-2027/blob/main/README.nl.md)
 
 Bij een overstap blijft een oud recht bestaan. Vergelijk het besluit met de reactie van het doelsysteem en controleer bij vertrek alle gekoppelde intrekkingen.
+
+[Bekijk de samenvatting · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-control.nl.mp4) · [Lees de stappen](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-control.nl.json)
 
 ![De stappen van de lokale proef · identity-control](walkthrough.nl.gif)
 

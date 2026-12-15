@@ -1,11 +1,12 @@
+![Oomny · Access reviews](assets/cover.en.svg)
+
 # Does a revoked right still work?
 
-[Nederlands](README.nl.md)
-
-[Watch the local replay · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-control.en.mp4)
-· [Read the transcript](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-control.en.json)
+[Nederlands](README.nl.md) · [All demos](https://github.com/oomny-nl/identity-2027)
 
 A team transfer leaves an old entitlement in place. Compare the review decision with the target response, then verify every linked removal when the employee leaves.
+
+[Watch the summary · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-control.en.mp4) · [Read the transcript](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-control.en.json)
 
 ![Local outcomes in order · identity-control](walkthrough.en.gif)
 
