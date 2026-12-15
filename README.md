@@ -1,4 +1,4 @@
-![Oomny · Access reviews](assets/cover.en.svg)
+![Lindevoort · Access reviews](assets/cover.en.svg)
 
 # Does a revoked right still work?
 

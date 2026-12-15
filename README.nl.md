@@ -1,4 +1,4 @@
-![Oomny · Toegangscontrole](assets/cover.nl.svg)
+![Lindevoort · Toegangscontrole](assets/cover.nl.svg)
 
 # Werkt een ingetrokken recht nog?
 
