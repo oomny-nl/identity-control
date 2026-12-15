@@ -2,7 +2,12 @@
 
 [English](README.md)
 
+[Bekijk de lokale proef · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-control.nl.mp4)
+· [Lees de stappen](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-control.nl.json)
+
 Bij een overstap blijft een oud recht bestaan. Vergelijk het besluit met de reactie van het doelsysteem en controleer bij vertrek alle gekoppelde intrekkingen.
+
+![De stappen van de lokale proef · identity-control](walkthrough.nl.gif)
 
 ## Zelf uitvoeren
 

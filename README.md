@@ -2,7 +2,12 @@
 
 [Nederlands](README.nl.md)
 
+[Watch the local replay · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-control.en.mp4)
+· [Read the transcript](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-control.en.json)
+
 A team transfer leaves an old entitlement in place. Compare the review decision with the target response, then verify every linked removal when the employee leaves.
+
+![Local outcomes in order · identity-control](walkthrough.en.gif)
 
 ## Run the case
 
