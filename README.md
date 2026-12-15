@@ -31,7 +31,7 @@ Five measured local intervals include committing the decision, reading back, rem
 
 ## Local test results
 
-The local run passed 7 tests and produced these decisions.
+The local run passed 16 tests and produced these decisions.
 
 ```text
 01  ALLOW  A new caseworker joins team A.
@@ -49,6 +49,27 @@ The local run passed 7 tests and produced these decisions.
 ```
 
 Use `FORMAT=json make demo` for one JSON record per step. Unexpected outcomes stop the demo. `make down` removes the disposable lab.
+
+## Microsoft Entra ID · tested separately
+
+[One live run](evidence/entra-membership.json) on 15 December 2026 used Azure CLI 2.94.1
+and Microsoft Graph v1.0. Two empty groups represented a team and a synthetic case.
+The membership was still visible after the local SQLite decision. After the removal
+request, Graph reported an empty membership list. The interval from decision to read-back
+was 1,256.9 ms, including local and CLI overhead. Both test groups were removed.
+
+To reproduce, sign in with Azure CLI in a dedicated lab directory that allows group
+management. Check the directory against your lab records. Set `LAB_TENANT_ID` to that UUID.
+Use Python 3.11 or later.
+
+```sh
+python3 entra.py --lab-tenant "$LAB_TENANT_ID"
+```
+
+The optional script creates and deletes two temporary security groups without assigning
+roles or application access. It checks direct membership only. A timeout can leave test
+objects behind. Inspect groups starting with `iam2027-` in the lab before retrying.
+This run did not measure application access, session revocation or PIM.
 
 ## Untested integrations
 

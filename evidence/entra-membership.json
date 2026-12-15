@@ -1,0 +1,12 @@
+{
+  "provider": "Microsoft Entra ID",
+  "api": "Microsoft Graph v1.0",
+  "check": "direct group membership",
+  "observed_utc": "2026-12-15T19:35:51+00:00",
+  "initial": false,
+  "assigned": true,
+  "after_local_decision": true,
+  "after_removal": false,
+  "decision_to_readback_ms": 1256.9,
+  "lab_groups_removed": true
+}

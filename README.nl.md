@@ -31,7 +31,7 @@ De vijf lokale intervallen omvatten het opslaan van het besluit, uitlezen, intre
 
 ## Lokale testresultaten
 
-De lokale run leverde 7 geslaagde tests en de volgende uitkomsten op.
+De lokale run leverde 16 geslaagde tests en de volgende uitkomsten op.
 
 ```text
 01  JA     Een nieuwe medewerker start in team A.
@@ -49,6 +49,28 @@ De lokale run leverde 7 geslaagde tests en de volgende uitkomsten op.
 ```
 
 Met `FORMAT=json make demo` krijg je één JSON-regel per stap. Een onverwachte uitkomst stopt de demo. `make down` verwijdert de lokale demo-omgeving.
+
+## Microsoft Entra ID · afzonderlijk getest
+
+[Een echte meting](evidence/entra-membership.json) op 15 december 2026 gebruikte
+Azure CLI 2.94.1 en Microsoft Graph v1.0. Twee lege groepen stelden een team en een
+fictief dossier voor. Het lidmaatschap was na het lokale SQLite-besluit nog zichtbaar.
+Na de verwijderopdracht gaf Graph een lege ledenlijst terug. Tussen het besluit en die
+controle verstreken 1.256,9 ms, inclusief de lokale verwerking en de CLI-aanroepen.
+Beide testgroepen zijn verwijderd.
+
+Meld je voor deze proef met Azure CLI aan in een aparte labtenant met rechten voor
+groepsbeheer. Controleer het tenant-ID aan de hand van je labgegevens. Zet `LAB_TENANT_ID` op die UUID.
+Gebruik Python 3.11 of hoger.
+
+```sh
+python3 entra.py --lab-tenant "$LAB_TENANT_ID"
+```
+
+Het optionele script maakt twee tijdelijke beveiligingsgroepen zonder rollen of
+applicatietoegang en verwijdert ze weer. Het meet direct groepslidmaatschap. Controleer
+na een time-out de groepen met voorvoegsel `iam2027-` in de labtenant. Applicatietoegang,
+sessie-intrekking en PIM vallen buiten deze meting.
 
 ## Nog niet gevalideerd
 
