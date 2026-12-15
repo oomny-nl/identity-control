@@ -1,0 +1,26 @@
+services:
+  lab:
+    build: .
+    environment:
+      - LANGUAGE
+      - TRACE_ID
+      - FORMAT
+    networks: [lab]
+    depends_on:
+      fga:
+        condition: service_healthy
+  fga:
+    image: openfga/openfga:v1.22.0@sha256:9cf9a20af32a40434cd3a788c429879439ee9ea9abf65c9c200ee17cd43f769e
+    command: ["run"]
+    environment:
+      OPENFGA_DATASTORE_ENGINE: memory
+      OPENFGA_PLAYGROUND_ENABLED: "false"
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/grpc_health_probe", "-addr=fga:8081"]
+      interval: 2s
+      timeout: 4s
+      retries: 30
+    networks: [lab]
+networks:
+  lab:
+    internal: true
