@@ -1,0 +1,55 @@
+services:
+  database:
+    image: postgres:16-alpine@sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab
+    environment:
+      POSTGRES_USER: midpoint
+      POSTGRES_PASSWORD: ${DB_PASS:?Use make midpoint}
+      POSTGRES_INITDB_ARGS: --lc-collate=en_US.utf8 --lc-ctype=en_US.utf8
+    networks: [lab]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "midpoint"]
+      interval: 3s
+      retries: 45
+  setup:
+    image: &image evolveum/midpoint:4.10.5-alpine@sha256:1c334d1d2f50edba6ee3476668e95e451d6c690f90e747d49e27a608b137de62
+    networks: [lab]
+    depends_on:
+      database:
+        condition: service_healthy
+    environment: &settings
+      MP_SET_midpoint_repository_jdbcUsername: midpoint
+      MP_SET_midpoint_repository_jdbcPassword: ${DB_PASS}
+      MP_SET_midpoint_repository_jdbcUrl: jdbc:postgresql://database:5432/midpoint
+      MP_SET_midpoint_repository_database: postgresql
+      MP_INIT_CFG: /opt/midpoint/var
+    volumes: [home:/opt/midpoint/var]
+    command:
+      - bash
+      - -ec
+      - |
+        cd /opt/midpoint
+        bin/midpoint.sh init-native
+        bin/ninja.sh run-sql --create --mode REPOSITORY
+        bin/ninja.sh run-sql --create --mode AUDIT
+  midpoint:
+    image: *image
+    networks: [lab]
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    volumes: [home:/opt/midpoint/var]
+    environment:
+      <<: *settings
+      MP_UNSET_midpoint_repository_hibernateHbm2ddl: "1"
+      MP_NO_ENV_COMPAT: "1"
+      MP_SET_midpoint_administrator_initialPassword: ${MP_PASS:?Use make midpoint}
+    command: ["/opt/midpoint/bin/midpoint.sh", "container"]
+  lab:
+    environment:
+      MP_PASS: ${MP_PASS}
+    depends_on:
+      midpoint:
+        condition: service_started
+
+volumes:
+  home:

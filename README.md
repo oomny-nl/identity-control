@@ -31,7 +31,7 @@ Five measured local intervals include committing the decision, reading back, rem
 
 ## Local test results
 
-The local run passed 16 tests and produced these decisions.
+The local run passed 22 tests. The standard demo produced these decisions.
 
 ```text
 01  ALLOW  A new caseworker joins team A.
@@ -71,8 +71,18 @@ roles or application access. It checks direct membership only. A timeout can lea
 objects behind. Inspect groups starting with `iam2027-` in the lab before retrying.
 This run did not measure application access, session revocation or PIM.
 
+## When does the old team lose access?
+
+Run `make midpoint` with Docker Compose and OpenSSL. The test creates a private
+midPoint 4.10.5 instance with PostgreSQL 16. After the transfer to B, midPoint
+reports only B in both the assignment and the computed membership. OpenFGA
+still allows A. The Python client then removes A, grants B and checks both
+decisions again. The timer starts after the midPoint read-back and covers
+the client and target operations. It measures this test client, not a native
+provisioning connector. The temporary project and its volumes are removed on exit.
+
 ## Untested integrations
 
-SailPoint ISC, midPoint, Sentinel, Grafana, OpenSearch, Power BI, Entra PIM.
+SailPoint ISC, Sentinel, Grafana, OpenSearch, Power BI, Entra PIM.
 
 IAM 2027 · Trends 2, 3, 4, 6, 7 · [Apache-2.0](LICENSE)

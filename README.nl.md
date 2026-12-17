@@ -31,7 +31,7 @@ De vijf lokale intervallen omvatten het opslaan van het besluit, uitlezen, intre
 
 ## Lokale testresultaten
 
-De lokale run leverde 16 geslaagde tests en de volgende uitkomsten op.
+Alle 22 lokale tests slaagden. De standaarddemo gaf de volgende uitkomsten.
 
 ```text
 01  JA     Een nieuwe medewerker start in team A.
@@ -72,8 +72,19 @@ applicatietoegang en verwijdert ze weer. Het meet direct groepslidmaatschap. Con
 na een time-out de groepen met voorvoegsel `iam2027-` in de labtenant. Applicatietoegang,
 sessie-intrekking en PIM vallen buiten deze meting.
 
+## Wanneer vervalt de toegang tot het oude team?
+
+Voer `make midpoint LANGUAGE=nl` uit met Docker Compose en OpenSSL. De proef
+start een afgeschermde omgeving met midPoint 4.10.5 en PostgreSQL 16. Na de
+overstap naar B ziet midPoint alleen B in de toewijzing en in het berekende
+lidmaatschap. OpenFGA geeft nog toegang tot A. De Python-client trekt A in,
+kent B toe en controleert beide beslissingen opnieuw. De meting begint na
+de controle in midPoint en omvat het werk van de client en OpenFGA. De
+proef gebruikt geen ingebouwde provisioningconnector. Bij afsluiten verdwijnen
+het tijdelijke project en de volumes.
+
 ## Nog niet gevalideerd
 
-SailPoint ISC, midPoint, Sentinel, Grafana, OpenSearch, Power BI, Entra PIM.
+SailPoint ISC, Sentinel, Grafana, OpenSearch, Power BI, Entra PIM.
 
 IAM 2027 · Trends 2, 3, 4, 6, 7 · [Apache-2.0](LICENSE)
