@@ -1,0 +1,16 @@
+Watchlist
+| where WatchlistAlias == 'iamlabexample' and _DTItemType == 'watchlist-item'
+| summarize arg_max(_DTTimestamp, *) by _DTItemId
+| where _DTItemStatus != 'Delete'
+| extend d = todynamic(WatchlistItem)
+| where tostring(d.TraceRef) == 'trace-1'
+| project Step=toint(d.OrderNo), TraceRef=tostring(d.TraceRef), ActorRef=tostring(d.ActorRef),
+    TargetRef=tostring(d.TargetRef),
+    RuleRef=tostring(d.RuleRef), Granted=tobool(d.AllowedFlag)
+| order by Step asc
+| summarize Total=count(), Pending=countif(RuleRef=='pending_removal' and Granted==true),
+    Denied=countif(RuleRef=='removal_verified' and Granted==false),
+    Before=maxif(Step, RuleRef=='pending_removal'),
+    After=maxif(Step, RuleRef=='removal_verified') by TraceRef,ActorRef,TargetRef
+| where Pending==1 and Denied==1 and After==Before+1
+| summarize Pairs=count(), Participants=dcount(ActorRef), Traces=dcount(TraceRef)

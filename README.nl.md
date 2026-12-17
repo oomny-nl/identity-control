@@ -99,8 +99,24 @@ OpenSearch draait zonder beveiligingsplug-in voor uitsluitend fictieve gegevens.
 De build controleert de SHA-256 van het plug-inarchief per platform.
 Na de proef verdwijnt de tijdelijke omgeving.
 
+## Wat vond Microsoft Sentinel?
+
+Op 17 december 2026 gaf een tijdelijke Sentinel-werkruimte alle twaalf beslissingen
+uit één lokale OpenFGA-proef terug. De [KQL-query](evidence/sentinel.kql) vond vijf
+intrekkingen bij vier identiteiten. De rapporttaak kon C-17 bijvoorbeeld in stap 7
+nog lezen. In stap 8 weigerde het doelsysteem hetzelfde verzoek.
+
+De eerste import maakte de watchlist aan maar gaf geen rijen terug. We hebben de
+regels afzonderlijk ingevoerd. De beheer-API, de tabel Watchlist en `_GetWatchlist`
+gaven voor alle twaalf regels dezelfde zes velden terug als de bron.
+Importeer [het CSV-bestand](evidence/sentinel.csv) in een testwerkruimte als
+watchlist `iamlabexample` met zoeksleutel `TraceRef`. De naam en het correlatie-ID
+zijn vervangen door voorbeeldwaarden. Wacht tot alle twaalf regels zichtbaar zijn.
+De proef toont het verband tussen geïmporteerde beslissingen. Livekoppelingen en
+alarmering zijn nog niet getest.
+
 ## Nog niet gevalideerd
 
-SailPoint ISC, Sentinel, Power BI en Entra PIM binnen de governanceproef.
+SailPoint ISC, Power BI-rapportage en Entra PIM binnen de governanceproef.
 
 IAM 2027 · Trends 2, 3, 4, 6, 7 · [Apache-2.0](LICENSE)

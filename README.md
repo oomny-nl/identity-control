@@ -95,8 +95,23 @@ The disposable network has no published ports. OpenSearch runs without its
 security plug-in for synthetic data only. The build checks the plug-in archive
 against its platform-specific SHA-256 digest. The test removes its stack on exit.
 
+## What did Microsoft Sentinel find?
+
+On 17 December 2026, a temporary Sentinel workspace returned all 12 decisions
+from one local OpenFGA run. The [KQL query](evidence/sentinel.kql) found five
+removals across four identities. For example, the reporting job could still
+read C-17 at step 7. The target denied the same request at step 8.
+
+The initial bulk upload created the watchlist but returned no rows. We wrote
+each item separately and compared the management API, the Watchlist table
+and `_GetWatchlist` with the original trace. All six fields matched on every row.
+To repeat the query in a test workspace, import [the CSV](evidence/sentinel.csv)
+as a watchlist named `iamlabexample` with `TraceRef` as the search key.
+The alias and trace ID are placeholders. Wait for 12 rows before comparing.
+This tests correlation of imported data. Live connectors and alerts remain untested.
+
 ## Untested integrations
 
-SailPoint ISC, Sentinel, Power BI and Entra PIM in the governance workflow.
+SailPoint ISC, Power BI reporting and Entra PIM in the governance workflow.
 
 IAM 2027 · Trends 2, 3, 4, 6, 7 · [Apache-2.0](LICENSE)
