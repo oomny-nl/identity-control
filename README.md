@@ -31,7 +31,7 @@ Five measured local intervals include committing the decision, reading back, rem
 
 ## Local test results
 
-The local run passed 22 tests. The standard demo produced these decisions.
+The local run passed 30 tests. The standard demo produced these decisions.
 
 ```text
 01  ALLOW  A new caseworker joins team A.
@@ -81,8 +81,22 @@ decisions again. The timer starts after the midPoint read-back and covers
 the client and target operations. It measures this test client, not a native
 provisioning connector. The temporary project and its volumes are removed on exit.
 
+## Can monitoring confirm each removal?
+
+Run `make monitor` with Docker Compose and OpenSSL on amd64 or arm64. The
+client writes the 12 decisions from a fresh run to OpenSearch 2.19.9. It queries
+that trace through the Grafana 13.4.0 data source proxy with the OpenSearch
+plug-in 2.34.9. Each of five pending removals must have a subsequent denial
+for the same identity and resource. Partial results, extra hits and mismatched
+records fail the check. The timestamps mark indexing after the demo.
+
+This checks the API path. It does not measure dashboard latency or alerts.
+The disposable network has no published ports. OpenSearch runs without its
+security plug-in for synthetic data only. The build checks the plug-in archive
+against its platform-specific SHA-256 digest. The test removes its stack on exit.
+
 ## Untested integrations
 
-SailPoint ISC, Sentinel, Grafana, OpenSearch, Power BI, Entra PIM.
+SailPoint ISC, Sentinel, Power BI and Entra PIM in the governance workflow.
 
 IAM 2027 · Trends 2, 3, 4, 6, 7 · [Apache-2.0](LICENSE)

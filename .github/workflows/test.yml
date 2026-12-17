@@ -14,5 +14,6 @@ jobs:
       - run: make demo
       - run: make demo LANGUAGE=nl
       - run: make midpoint
+      - run: make monitor
       - if: always()
         run: make down

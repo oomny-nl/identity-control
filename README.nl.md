@@ -31,7 +31,7 @@ De vijf lokale intervallen omvatten het opslaan van het besluit, uitlezen, intre
 
 ## Lokale testresultaten
 
-Alle 22 lokale tests slaagden. De standaarddemo gaf de volgende uitkomsten.
+Alle 30 lokale tests slaagden. De standaarddemo gaf de volgende uitkomsten.
 
 ```text
 01  JA     Een nieuwe medewerker start in team A.
@@ -83,8 +83,24 @@ de controle in midPoint en omvat het werk van de client en OpenFGA. De
 proef gebruikt geen ingebouwde provisioningconnector. Bij afsluiten verdwijnen
 het tijdelijke project en de volumes.
 
+## Kan monitoring elke intrekking bevestigen?
+
+Voer `make monitor LANGUAGE=nl` uit met Docker Compose en OpenSSL op amd64 of
+arm64. De client schrijft de 12 beslissingen van een nieuwe uitvoering naar
+OpenSearch 2.19.9. Via de gegevensbronproxy van Grafana 13.4.0 en de
+OpenSearch-plug-in 2.34.9 leest hij de gebeurtenissen terug op correlatie-ID.
+Voor elk van de vijf besloten intrekkingen moet een latere weigering voor
+dezelfde identiteit en bevoegdheid zichtbaar zijn. Onvolledige, extra en
+afwijkende resultaten keurt de proef af. De tijden geven de indexering na afloop aan.
+
+De proef controleert de API. Meldingen en de vertraging van een dashboard
+vallen erbuiten. Het tijdelijke netwerk heeft geen gepubliceerde poorten.
+OpenSearch draait zonder beveiligingsplug-in voor uitsluitend fictieve gegevens.
+De build controleert de SHA-256 van het plug-inarchief per platform.
+Na de proef verdwijnt de tijdelijke omgeving.
+
 ## Nog niet gevalideerd
 
-SailPoint ISC, Sentinel, Grafana, OpenSearch, Power BI, Entra PIM.
+SailPoint ISC, Sentinel, Power BI en Entra PIM binnen de governanceproef.
 
 IAM 2027 · Trends 2, 3, 4, 6, 7 · [Apache-2.0](LICENSE)

@@ -1,0 +1,26 @@
+FROM python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 AS plugin
+ARG TARGETARCH
+RUN python - "$TARGETARCH" <<'PY'
+import hashlib
+import io
+import sys
+import urllib.request
+import zipfile
+
+expected = {
+    "amd64": "0caa7ee26c56b271d85885662dcf82b8e5e5fa2039baa2f170217666d325e301",
+    "arm64": "54322d5a01d522a5e03586a6087a05031cbb411faea086ffb23ac959aa694c4b",
+}[sys.argv[1]]
+base = "https://grafana.com/api/plugins/grafana-opensearch-datasource/versions/2.34.9"
+with urllib.request.urlopen(base + "/download?os=linux&arch=" + sys.argv[1], timeout=90) as r:
+    data = r.read()
+if hashlib.sha256(data).hexdigest() != expected:
+    raise SystemExit("Unexpected Grafana plugin checksum")
+with zipfile.ZipFile(io.BytesIO(data)) as archive:
+    archive.extractall("/plugins")
+PY
+RUN chmod +x /plugins/*/gpx_opensearch-datasource_linux_*
+
+FROM grafana/grafana:13.4.0@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2
+COPY --from=plugin /plugins /opt/plugins
+ENV GF_PATHS_PLUGINS=/opt/plugins
