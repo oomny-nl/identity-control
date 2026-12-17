@@ -1,0 +1,173 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "4771c5a33f85aed5f71b",
+  "position": {
+    "x": 436,
+    "y": 182,
+    "width": 824,
+    "height": 510,
+    "z": 4,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Decisions"
+                    }
+                  },
+                  "Property": "Step"
+                }
+              },
+              "queryRef": "Decisions.Step",
+              "nativeQueryRef": "Step",
+              "displayName": "Stap"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Decisions"
+                    }
+                  },
+                  "Property": "Actor"
+                }
+              },
+              "queryRef": "Decisions.Actor",
+              "nativeQueryRef": "Actor",
+              "displayName": "Identiteit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Decisions"
+                    }
+                  },
+                  "Property": "Resource"
+                }
+              },
+              "queryRef": "Decisions.Resource",
+              "nativeQueryRef": "Resource",
+              "displayName": "Doel"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Decisions"
+                    }
+                  },
+                  "Property": "Decision"
+                }
+              },
+              "queryRef": "Decisions.Decision",
+              "nativeQueryRef": "Decision",
+              "displayName": "Gebeurteniscode"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Decisions"
+                    }
+                  },
+                  "Property": "Access"
+                }
+              },
+              "queryRef": "Decisions.Access",
+              "nativeQueryRef": "Access",
+              "displayName": "Toegang"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Decisions"
+                  }
+                },
+                "Property": "Step"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Lindevoort  /  Toegang na elke gebeurtenis'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#17436D'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Arial'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

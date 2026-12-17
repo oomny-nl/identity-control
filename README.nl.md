@@ -115,8 +115,27 @@ zijn vervangen door voorbeeldwaarden. Wacht tot alle twaalf regels zichtbaar zij
 De proef toont het verband tussen geïmporteerde beslissingen. Livekoppelingen en
 alarmering zijn nog niet getest.
 
+## Welke intrekkingen bevestigde Power BI?
+
+Open het [Power BI-project](powerbi/Lindevoort.pbip) vanuit een lokale kopie in
+Power BI Desktop met ondersteuning voor PBIP en PBIR. Vernieuw het model en kies
+een identiteit in de staafgrafiek om de gebeurtenissen te bekijken. De Nederlandse
+en Engelse pagina gebruiken dezelfde [ingesloten gegevens](powerbi/Lindevoort.SemanticModel/model.bim)
+als de Sentinel-proef. Een liveverbinding is niet nodig.
+
+Op 17 december 2026 gaf [DAX](powerbi/checks.dax) in Power BI Service 12 gebeurtenissen,
+4 identiteiten en 5 bevestigde intrekkingen terug. Een intrekking telt alleen mee
+als de vorige stap voor dezelfde opdracht, identiteit en hetzelfde doel nog toegang
+gaf in afwachting van de intrekking. De medewerker had twee intrekkingen. De agent,
+de rapporttaak en de beheerder hadden er elk één.
+
+De dienst gaf alle 72 bronwaarden, beide pagina’s en de verwachte veldkoppelingen
+van de tien visuals terug. Het tijdelijke rapport en model zijn verwijderd uit de
+persoonlijke werkruimte. De proef betrof de API’s. Weergave in Desktop, delen en
+liveverversing vanuit Sentinel zijn nog niet getest.
+
 ## Nog niet gevalideerd
 
-SailPoint ISC, Power BI-rapportage en Entra PIM binnen de governanceproef.
+SailPoint ISC en Entra PIM binnen de governanceproef.
 
 IAM 2027 · Trends 2, 3, 4, 6, 7 · [Apache-2.0](LICENSE)

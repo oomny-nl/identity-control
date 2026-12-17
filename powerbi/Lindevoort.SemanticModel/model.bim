@@ -1,0 +1,83 @@
+{
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Decisions",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Step",
+            "dataType": "int64",
+            "sourceColumn": "[Step]",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Trace",
+            "dataType": "string",
+            "sourceColumn": "[Trace]",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Actor",
+            "dataType": "string",
+            "sourceColumn": "[Actor]",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Resource",
+            "dataType": "string",
+            "sourceColumn": "[Resource]",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Decision",
+            "dataType": "string",
+            "sourceColumn": "[Decision]",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Access",
+            "dataType": "string",
+            "sourceColumn": "[Access]",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Verified",
+            "expression": "SUMX(FILTER(Decisions, Decisions[Decision] = \"removal_verified\" && Decisions[Access] = \"false\"),\n VAR n = Decisions[Step]\n VAR who = Decisions[Actor]\n VAR what = Decisions[Resource]\n VAR ref = Decisions[Trace]\n RETURN IF(COUNTROWS(FILTER(ALL(Decisions), Decisions[Step] = n-1 &&\n Decisions[Actor]=who && Decisions[Resource]=what && Decisions[Trace]=ref &&\n Decisions[Decision]=\"pending_removal\" && Decisions[Access]=\"true\"))=1,1,0))",
+            "formatString": "0"
+          },
+          {
+            "name": "Identities",
+            "expression": "DISTINCTCOUNT(Decisions[Actor])",
+            "formatString": "0"
+          },
+          {
+            "name": "Events",
+            "expression": "COUNTROWS(Decisions)",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Demo",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Step\", INTEGER, \"Trace\", STRING, \"Actor\", STRING, \"Resource\", STRING, \"Decision\", STRING, \"Access\", STRING, {{1, \"trace-1\", \"caseworker-7\", \"team-A\", \"joiner\", \"true\"}, {2, \"trace-1\", \"caseworker-7\", \"team-A\", \"pending_removal\", \"true\"}, {3, \"trace-1\", \"caseworker-7\", \"team-A\", \"removal_verified\", \"false\"}, {4, \"trace-1\", \"caseworker-7\", \"team-B\", \"mover\", \"true\"}, {5, \"trace-1\", \"agent-4\", \"C-17\", \"pending_removal\", \"true\"}, {6, \"trace-1\", \"agent-4\", \"C-17\", \"removal_verified\", \"false\"}, {7, \"trace-1\", \"report-job\", \"C-17.csv\", \"pending_removal\", \"true\"}, {8, \"trace-1\", \"report-job\", \"C-17.csv\", \"removal_verified\", \"false\"}, {9, \"trace-1\", \"operator-3\", \"publish\", \"pending_removal\", \"true\"}, {10, \"trace-1\", \"operator-3\", \"publish\", \"removal_verified\", \"false\"}, {11, \"trace-1\", \"caseworker-7\", \"team-B\", \"pending_removal\", \"true\"}, {12, \"trace-1\", \"caseworker-7\", \"team-B\", \"removal_verified\", \"false\"}})"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

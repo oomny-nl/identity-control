@@ -1,0 +1,6 @@
+// Run each EVALUATE separately when using the executeQueries API.
+EVALUATE ROW("Events", [Events], "Verified", [Verified], "Identities", [Identities])
+
+EVALUATE SUMMARIZECOLUMNS(Decisions[Actor], "Count", [Verified])
+
+EVALUATE Decisions ORDER BY Decisions[Step]

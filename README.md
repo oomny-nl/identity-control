@@ -110,8 +110,26 @@ as a watchlist named `iamlabexample` with `TraceRef` as the search key.
 The alias and trace ID are placeholders. Wait for 12 rows before comparing.
 This tests correlation of imported data. Live connectors and alerts remain untested.
 
+## Which removals did Power BI confirm?
+
+Open the [Power BI project](powerbi/Lindevoort.pbip) from a local checkout in
+Power BI Desktop with PBIP and PBIR support. Refresh the model and select an identity
+in the bar chart to inspect its events. The English and Dutch pages use the same
+[embedded rows](powerbi/Lindevoort.SemanticModel/model.bim) from the Sentinel sample.
+No live data source is required.
+
+On 17 December 2026, [DAX](powerbi/checks.dax) in Power BI Service returned 12 events,
+4 identities and 5 verified removals. A removal counts only when the previous step
+still allowed access pending removal for the same trace, actor and target.
+The caseworker had two removals. The agent, reporting job and operator had one each.
+
+The service returned all 72 source values, both pages and the expected field bindings
+for all ten visuals. We deleted the temporary report and model from the personal
+workspace. The check covered the service APIs. Desktop rendering, sharing and live
+refresh from Sentinel remain untested.
+
 ## Untested integrations
 
-SailPoint ISC, Power BI reporting and Entra PIM in the governance workflow.
+SailPoint ISC and Entra PIM in the governance workflow.
 
 IAM 2027 · Trends 2, 3, 4, 6, 7 · [Apache-2.0](LICENSE)
