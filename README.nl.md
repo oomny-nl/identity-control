@@ -2,13 +2,13 @@
 
 # Werkt een ingetrokken recht nog?
 
-[English](README.md) · [Alle demo’s](https://github.com/oomny-nl/identity-2027/blob/main/README.nl.md)
+[English](README.md) · [Alle demo’s](https://github.com/oomny-nl/.github/blob/main/profile/README.nl.md)
 
 Bij een overstap blijft een oud recht bestaan. Vergelijk het besluit met de reactie van het doelsysteem en controleer bij vertrek alle gekoppelde intrekkingen.
 
-[Bekijk de samenvatting · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-control.nl.mp4) · [Lees de stappen](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-control.nl.json)
+[Bekijk de samenvatting · 64 s](walkthroughs/identity-control.nl.mp4) · [Lees de stappen](walkthroughs/identity-control.nl.md)
 
-![De stappen van de lokale proef · identity-control](walkthrough.nl.gif)
+[![De stappen van de lokale proef · identity-control](walkthrough.nl.gif)](walkthroughs/identity-control.nl.mp4)
 
 ## Zelf uitvoeren
 
@@ -136,6 +136,7 @@ liveverversing vanuit Sentinel zijn nog niet getest.
 
 ## Nog niet gevalideerd
 
-SailPoint ISC en Entra PIM binnen de governanceproef.
+SailPoint Identity Security Cloud is niet getest. midPoint is het enige product voor
+identity governance in deze proef. Entra PIM zit ook niet in de controleronde.
 
 IAM 2027 · Trends 2, 3, 4, 6, 7 · [Apache-2.0](LICENSE)
