@@ -2,13 +2,13 @@
 
 # Does a revoked right still work?
 
-[Nederlands](README.nl.md) · [All demos](https://github.com/oomny-nl/identity-2027)
+[Nederlands](README.nl.md) · [All demos](https://github.com/oomny-nl)
 
 A team transfer leaves an old entitlement in place. Compare the review decision with the target response, then verify every linked removal when the employee leaves.
 
-[Watch the summary · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-control.en.mp4) · [Read the transcript](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-control.en.json)
+[Watch the summary · 64 s](walkthroughs/identity-control.en.mp4) · [Read the transcript](walkthroughs/identity-control.en.md)
 
-![Local outcomes in order · identity-control](walkthrough.en.gif)
+[![Local outcomes in order · identity-control](walkthrough.en.gif)](walkthroughs/identity-control.en.mp4)
 
 ## Run the case
 
@@ -130,6 +130,7 @@ refresh from Sentinel remain untested.
 
 ## Untested integrations
 
-SailPoint ISC and Entra PIM in the governance workflow.
+SailPoint Identity Security Cloud was not tested. midPoint is the only identity
+governance product in this lab. Entra PIM is not part of the review workflow either.
 
 IAM 2027 · Trends 2, 3, 4, 6, 7 · [Apache-2.0](LICENSE)
