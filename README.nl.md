@@ -75,7 +75,7 @@ sessie-intrekking en PIM vallen buiten deze meting.
 ## Wanneer vervalt de toegang tot het oude team?
 
 Voer `make midpoint LANGUAGE=nl` uit met Docker Compose en OpenSSL. De proef
-start een afgeschermde omgeving met midPoint 4.10.5 en PostgreSQL 16. Na de
+start een afgeschermde omgeving met midPoint 4.10.5 en PostgreSQL 17. Na de
 overstap naar B ziet midPoint alleen B in de toewijzing en in het berekende
 lidmaatschap. OpenFGA geeft nog toegang tot A. De Python-client trekt A in,
 kent B toe en controleert beide beslissingen opnieuw. De meting begint na
@@ -87,7 +87,7 @@ het tijdelijke project en de volumes.
 
 Voer `make monitor LANGUAGE=nl` uit met Docker Compose en OpenSSL op amd64 of
 arm64. De client schrijft de 12 beslissingen van een nieuwe uitvoering naar
-OpenSearch 2.19.9. Via de gegevensbronproxy van Grafana 13.4.0 en de
+OpenSearch 3.10.1. Via de gegevensbronproxy van Grafana 13.4.0 en de
 OpenSearch-plug-in 2.34.9 leest hij de gebeurtenissen terug op correlatie-ID.
 Voor elk van de vijf besloten intrekkingen moet een latere weigering voor
 dezelfde identiteit en bevoegdheid zichtbaar zijn. Onvolledige, extra en

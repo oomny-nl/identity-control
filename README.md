@@ -74,7 +74,7 @@ This run did not measure application access, session revocation or PIM.
 ## When does the old team lose access?
 
 Run `make midpoint` with Docker Compose and OpenSSL. The test creates a private
-midPoint 4.10.5 instance with PostgreSQL 16. After the transfer to B, midPoint
+midPoint 4.10.5 instance with PostgreSQL 17. After the transfer to B, midPoint
 reports only B in both the assignment and the computed membership. OpenFGA
 still allows A. The Python client then removes A, grants B and checks both
 decisions again. The timer starts after the midPoint read-back and covers
@@ -84,7 +84,7 @@ provisioning connector. The temporary project and its volumes are removed on exi
 ## Can monitoring confirm each removal?
 
 Run `make monitor` with Docker Compose and OpenSSL on amd64 or arm64. The
-client writes the 12 decisions from a fresh run to OpenSearch 2.19.9. It queries
+client writes the 12 decisions from a fresh run to OpenSearch 3.10.1. It queries
 that trace through the Grafana 13.4.0 data source proxy with the OpenSearch
 plug-in 2.34.9. Each of five pending removals must have a subsequent denial
 for the same identity and resource. Partial results, extra hits and mismatched
