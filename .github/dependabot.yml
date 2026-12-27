@@ -27,3 +27,7 @@ updates:
     groups:
       services:
         patterns: ["*"]
+    # midPoint 4.10 supports PostgreSQL 14 to 17. Raise the major together with midPoint.
+    ignore:
+      - dependency-name: postgres
+        update-types: ["version-update:semver-major"]

@@ -80,7 +80,7 @@ def monitor() -> None:
         "jsonData": {
             "database": "decisions",
             "flavor": "opensearch",
-            "version": "2.19.9",
+            "version": "3.10.1",
             "timeField": "indexedAt",
         },
     }
