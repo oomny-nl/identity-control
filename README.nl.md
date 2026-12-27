@@ -87,7 +87,7 @@ het tijdelijke project en de volumes.
 
 Voer `make monitor LANGUAGE=nl` uit met Docker Compose en OpenSSL op amd64 of
 arm64. De client schrijft de 12 beslissingen van een nieuwe uitvoering naar
-OpenSearch 3.10.1. Via de gegevensbronproxy van Grafana 13.4.0 en de
+OpenSearch 3.10.1. Via de gegevensbronproxy van Grafana 13.4.1 en de
 OpenSearch-plug-in 2.34.9 leest hij de gebeurtenissen terug op correlatie-ID.
 Voor elk van de vijf besloten intrekkingen moet een latere weigering voor
 dezelfde identiteit en bevoegdheid zichtbaar zijn. Onvolledige, extra en
