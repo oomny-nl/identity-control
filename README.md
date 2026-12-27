@@ -85,7 +85,7 @@ provisioning connector. The temporary project and its volumes are removed on exi
 
 Run `make monitor` with Docker Compose and OpenSSL on amd64 or arm64. The
 client writes the 12 decisions from a fresh run to OpenSearch 3.10.1. It queries
-that trace through the Grafana 13.4.0 data source proxy with the OpenSearch
+that trace through the Grafana 13.4.1 data source proxy with the OpenSearch
 plug-in 2.34.9. Each of five pending removals must have a subsequent denial
 for the same identity and resource. Partial results, extra hits and mismatched
 records fail the check. The timestamps mark indexing after the demo.
